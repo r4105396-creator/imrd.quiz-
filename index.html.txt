@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMRD Interactive Masterclass Exercises</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .control-panel {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .stats {
+      font-weight: bold;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      transition: transform 0.15s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .question-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .option-btn.correct {
+      background-color: #dcfce7 !important;
+      border-color: var(--success) !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background-color: #fee2e2 !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.visible {
+      display: block;
+    }
+
+    .feedback.correct-fb {
+      background: #f0fdf4;
+      color: #166534;
+      border-left: 4px solid var(--success);
+    }
+
+    .feedback.wrong-fb {
+      background: #fef2f2;
+      color: #991b1b;
+      border-left: 4px solid var(--danger);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>IMRD Interactive Exercise Suite</h1>
+    <p class="subtitle">Introduction • Methodology • Results • Discussion • Conclusion</p>
+  </header>
+
+  <div class="control-panel">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterQuestions('all')">All (100)</button>
+      <button class="filter-btn" onclick="filterQuestions('Part I')">Introduction</button>
+      <button class="filter-btn" onclick="filterQuestions('Part II')">Methodology</button>
+      <button class="filter-btn" onclick="filterQuestions('Part III')">Results</button>
+      <button class="filter-btn" onclick="filterQuestions('Part IV')">Discussion</button>
+      <button class="filter-btn" onclick="filterQuestions('Part V')">Conclusion</button>
+    </div>
+    <div class="stats" id="score-display">Score: 0 / 0</div>
+  </div>
+
+  <div id="quiz-container"></div>
+</div>
+
+<script>
+const quizData = [
+  // PART I
+  { id: 1, part: "Part I", badge: "The Cleanser • Move 1", q: "Which move in Swales’ CARS model introduces the general research area?", options: ["Establishing a Territory", "Establishing a Niche", "Occupying the Niche"], ans: 0 },
+  { id: 2, part: "Part I", badge: "The Cleanser • Move 2", q: "Which move in Swales’ CARS model identifies the research gap or problem?", options: ["Establishing a Territory", "Establishing a Niche", "Occupying the Niche"], ans: 1 },
+  { id: 3, part: "Part I", badge: "The Cleanser • Move 3", q: "Which move explains the purpose or main objectives of the current study?", options: ["Establishing a Territory", "Establishing a Niche", "Occupying the Niche"], ans: 2 },
+  { id: 4, part: "Part I", badge: "The Cleanser • Funnel", q: "What is the typical information flow of an Introduction based on the CARS model?", options: ["From a broad, general focus to a narrow, specific focus", "From a narrow, specific focus to a broad, general focus", "From specific results to general background information"], ans: 0 },
+  { id: 5, part: "Part I", badge: "The Cleanser • Sequence", q: "What is the correct logical sequence of the three CARS moves?", options: ["Move 2 ? Move 1 ? Move 3", "Move 1 ? Move 2 ? Move 3", "Move 3 ? Move 2 ? Move 1"], ans: 1 },
+  { id: 6, part: "Part I", badge: "Move 1 • Territory", q: "What is the main purpose of Move 1 (Establishing a Territory)?", options: ["To introduce the general research area and establish what is already known", "To present the final results of the study", "To describe the detailed research procedures"], ans: 0 },
+  { id: 7, part: "Part I", badge: "Move 1 • Previous Research", q: "When a writer includes a brief review of previous research in Move 1, what are they primarily trying to accomplish?", options: ["To show what is already known and established in the field", "To prove that all previous research is incorrect", "To announce the findings of the current study"], ans: 0 },
+  { id: 8, part: "Part I", badge: "Move 1 • Scope", q: "In the CARS model, what information should a writer avoid including too early in Move 1?", options: ["General claims about the importance of the research field", "References to well-established previous research", "Detailed, specific findings of the current study"], ans: 2 },
+  { id: 9, part: "Part I", badge: "Move 1 • Phrasing", q: "Which phrase is most appropriate when introducing a well-established and widely accepted research fact?", options: ["“It is widely recognised that X plays a crucial role in...”", "“We guess that X might be somewhat important for...”", "“Some people claim that X could possibly be...”"], ans: 0 },
+  { id: 10, part: "Part I", badge: "Move 1 • Relevance", q: "Which phrase most effectively demonstrates the practical relevance of a research topic in Move 1?", options: ["“Understanding X is vital for industry practitioners seeking to improve...”", "“We decided to study X because it sounded like a fun topic.”", "“Industry experts know nothing about X, so we will teach them.”"], ans: 0 },
+  { id: 11, part: "Part I", badge: "Move 2 • Niche", q: "What is the primary purpose of Move 2 (Establishing a Niche)?", options: ["To praise previous researchers for solving all problems in the field", "To identify what is missing, limited or insufficient in existing research", "To describe the detailed methods used in the current study"], ans: 1 },
+  { id: 12, part: "Part I", badge: "Move 2 • Signal", q: "If a paper states, “However, few studies have directly addressed the long-term effects of X,” which CARS move is being used?", options: ["Move 1: Establishing a Territory", "Move 2: Establishing a Niche", "Move 3: Occupying the Niche"], ans: 1 },
+  { id: 13, part: "Part I", badge: "Move 2 • Empirical Gap", q: "What is a data/empirical gap?", options: ["Existing theoretical arguments lack sufficient real-world observational or experimental evidence", "Researchers accidentally delete their survey files", "A paper contains too many charts and tables"], ans: 0 },
+  { id: 14, part: "Part I", badge: "Move 2 • Method Gap", q: "Which situation represents a methodological gap?", options: ["Previous studies have limitations in their research methods or measurement techniques", "A theory has not been tested in another geographical setting", "A researcher has forgotten to define a technical term"], ans: 0 },
+  { id: 15, part: "Part I", badge: "Move 2 • Context Gap", q: "Which situation represents a contextual or application gap?", options: ["A theory has been tested in high-income countries, but its validity in low-income settings remains unknown", "Researchers used different statistical software", "A paper contains too many references"], ans: 0 },
+  { id: 16, part: "Part I", badge: "Move 2 • Conceptual Gap", q: "What is a theoretical or conceptual gap?", options: ["Existing models or frameworks cannot adequately explain a newly discovered phenomenon or relationship", "A study has too few participants", "Researchers have not collected enough survey forms"], ans: 0 },
+  { id: 17, part: "Part I", badge: "Move 3 • Occupying", q: "What is the primary goal of Move 3 (Occupying the Niche)?", options: ["To provide a broad history of the research field", "To state the purpose of the study and explain how it addresses the identified gap", "To criticise every previous researcher in the field"], ans: 1 },
+  { id: 18, part: "Part I", badge: "Move 3 • Definitions", q: "What is the main purpose of defining key concepts or terms in Move 3?", options: ["To establish a shared understanding of specialised terminology and clarify the scope of the study", "To replace the dictionary or glossary of the journal", "To demonstrate the number of technical words the researcher knows"], ans: 0 },
+  { id: 19, part: "Part I", badge: "Move 3 • Significance", q: "What is the main purpose of stating the significance or value of the study in Move 3?", options: ["To explain how the research may contribute to the field or address the identified gap", "To list all sources that will be used in the Discussion", "To explain the financial cost of the research"], ans: 0 },
+  { id: 20, part: "Part I", badge: "Move 3 • Roadmap", q: "What is the purpose of announcing the organisational structure of the paper near the end of the Introduction?", options: ["To provide readers with a clear roadmap of how the paper is organised", "To list all references used in the literature review", "To explain the detailed statistical procedures used in the study"], ans: 0 },
+
+  // PART II
+  { id: 21, part: "Part II", badge: "The Serum • Research Design", q: "What is the primary purpose of describing the research design in the Methodology section?", options: ["To summarise the final findings of the study", "To explain the overall plan and structure used to answer the research questions", "To review all previous studies in the field"], ans: 1 },
+  { id: 22, part: "Part II", badge: "Methodology • Quantitative", q: "Which feature is most characteristic of a quantitative research design?", options: ["Numerical data, measurable variables and statistical analysis", "Personal stories and open-ended descriptions only", "Informal conversations without systematic measurement"], ans: 0 },
+  { id: 23, part: "Part II", badge: "Methodology • Qualitative", q: "Which approach is most appropriate when a researcher wants to explore participants’ experiences and perceptions in depth?", options: ["Qualitative research", "Experimental research only", "Purely statistical research"], ans: 0 },
+  { id: 24, part: "Part II", badge: "Methodology • Correlational", q: "What is the main purpose of a correlational research design?", options: ["To examine the relationship between two or more variables without necessarily manipulating them", "To prove that one variable directly causes another", "To describe only one participant's personal experience"], ans: 0 },
+  { id: 25, part: "Part II", badge: "Methodology • Experimental", q: "Which research design is most appropriate for investigating a cause-and-effect relationship under controlled conditions?", options: ["Case study", "Experimental design", "Historical analysis"], ans: 1 },
+  { id: 26, part: "Part II", badge: "Methodology • Quasi-Exp", q: "What distinguishes a quasi-experimental design from a true experimental design?", options: ["It examines effects of an intervention but may lack random assignment to groups", "It never involves an intervention", "It uses only historical documents"], ans: 0 },
+  { id: 27, part: "Part II", badge: "Methodology • Case Study", q: "Which research design is most suitable for an in-depth investigation of a particular person, group, institution or situation?", options: ["Case study", "Correlational survey only", "Laboratory experiment only"], ans: 0 },
+  { id: 28, part: "Part II", badge: "Methodology • Phenomenology", q: "What is the main focus of phenomenological research?", options: ["Measuring statistical relationships between variables", "Understanding participants’ lived experiences of a particular phenomenon", "Testing a chemical reaction under laboratory conditions"], ans: 1 },
+  { id: 29, part: "Part II", badge: "Sampling • Overview", q: "Why should a researcher clearly describe the sampling method used in a study?", options: ["To show how participants or cases were selected and help readers evaluate the study", "To make the Methodology section longer", "To avoid describing the research design"], ans: 0 },
+  { id: 30, part: "Part II", badge: "Sampling • Snowball", q: "When is snowball sampling particularly useful?", options: ["When participants are difficult to identify or access and existing participants can help recruit others", "When every member of a population must have exactly the same probability of selection", "When researchers are conducting a laboratory experiment"], ans: 0 },
+  { id: 31, part: "Part II", badge: "Instruments • Questionnaires", q: "Which data-collection instrument is particularly suitable when a researcher needs standardised numerical data from a relatively large group?", options: ["Structured questionnaire", "Informal conversation", "Unstructured personal diary"], ans: 0 },
+  { id: 32, part: "Part II", badge: "Instruments • Interviews", q: "Which instrument is most appropriate for collecting detailed qualitative information while still allowing the researcher to follow prepared questions?", options: ["Semi-structured interview", "Closed mathematical test", "Laboratory measurement only"], ans: 0 },
+  { id: 33, part: "Part II", badge: "Instruments • Focus Group", q: "What is a major advantage of a focus-group interview?", options: ["It allows researchers to explore participants’ views through group interaction and discussion", "It guarantees that every participant gives exactly the same answer", "It eliminates the need for data analysis"], ans: 0 },
+  { id: 34, part: "Part II", badge: "Instruments • Likert Scale", q: "Which instrument is most commonly used to measure participants’ levels of agreement or disagreement with statements?", options: ["Likert scale", "Laboratory thermometer", "Narrative diary only"], ans: 0 },
+  { id: 35, part: "Part II", badge: "Quality • Triangulation", q: "What is the main purpose of triangulation in research?", options: ["To strengthen the credibility of findings by using multiple sources, methods or perspectives", "To reduce the amount of data collected", "To replace the research design"], ans: 0 },
+  { id: 36, part: "Part II", badge: "Quality • Replicability", q: "Why should the Methodology provide sufficiently detailed information about the research procedures?", options: ["So that other researchers can understand and, where appropriate, replicate the study", "So that readers can skip the Results section", "So that the paper contains more technical vocabulary"], ans: 0 },
+  { id: 37, part: "Part II", badge: "Ethics • Consent", q: "Why is informed consent important in research involving human participants?", options: ["Participants should understand the study and agree to participate voluntarily", "It guarantees that every participant will produce the expected results", "It removes the need to protect participants’ information"], ans: 0 },
+  { id: 38, part: "Part II", badge: "Quality • Standardisation", q: "Why is standardisation important when collecting quantitative data?", options: ["It helps ensure that data are collected in a consistent manner across participants or groups", "It allows researchers to change procedures for every participant", "It eliminates the need for instruments"], ans: 0 },
+  { id: 39, part: "Part II", badge: "Language • Passive Voice", q: "Why is passive voice commonly used in the Methodology section?", options: ["To focus attention on the research procedures and actions rather than the researcher", "To make the writing informal", "To express personal opinions more strongly"], ans: 0 },
+  { id: 40, part: "Part II", badge: "Language • Construction", q: "Which sentence is most appropriate for a formal Methodology section?", options: ["We collected the data from 50 participants.", "The data were collected from 50 participants.", "I think we collected enough data."], ans: 1 },
+  { id: 41, part: "Part II", badge: "Language • Tense", q: "Which tense is generally appropriate when describing completed data-collection procedures?", options: ["Simple present", "Simple past", "Simple future"], ans: 1 },
+  { id: 42, part: "Part II", badge: "Language • Consistency", q: "Which sentence uses an appropriate tense for reporting a completed research procedure?", options: ["Participants complete the questionnaire yesterday.", "Participants completed the questionnaire yesterday.", "Participants will complete the questionnaire yesterday."], ans: 1 },
+  { id: 43, part: "Part II", badge: "Language • Sequence", q: "Which sentence is most appropriate for describing the order of research procedures?", options: ["First, the participants were recruited; then, the questionnaires were administered.", "First, the results were discussed; then, participants were recruited.", "The participants are probably recruited and the questionnaire may be administered."], ans: 0 },
+  { id: 44, part: "Part II", badge: "Language • Academic Tone", q: "Which sentence is most appropriate for an academic Methodology section?", options: ["We got some people to fill in the forms.", "Participants were asked to complete the questionnaire.", "We kind of asked people to answer some questions."], ans: 1 },
+  { id: 45, part: "Part II", badge: "Language • Objectivity", q: "Which sentence best maintains an objective academic tone in the Methodology section?", options: ["The researchers used a really excellent questionnaire.", "A structured questionnaire was administered to the participants.", "We believe our questionnaire was perfect for the study."], ans: 1 },
+
+  // PART III
+  { id: 46, part: "Part III", badge: "The Moisturizer • Purpose", q: "What is the primary purpose of the Results section in an IMRD research paper?", options: ["To explain why the research was conducted", "To present the findings and data of the study objectively", "To recommend solutions to the research problem"], ans: 1 },
+  { id: 47, part: "Part III", badge: "Results • Objectivity", q: "Which sentence is written in an objective style?", options: ["The results are surprising and amazing.", "The data indicate a 20% increase in student attendance.", "I believe the students performed very well."], ans: 1 },
+  { id: 48, part: "Part III", badge: "Results • Facts vs Opinions", q: "Which type of information should generally be avoided in the Results section?", options: ["Tables and figures", "Percentages and statistics", "Personal opinions and interpretations"], ans: 2 },
+  { id: 49, part: "Part III", badge: "Results • Findings", q: "Which statement best represents a research finding?", options: ["The experiment lasted for four weeks.", "Eighty-five per cent of the participants achieved higher scores after the training.", "More research should be conducted in the future."], ans: 1 },
+  { id: 50, part: "Part III", badge: "Results vs Methodology", q: "Which statement is most appropriate for the Results section rather than the Methodology section?", options: ["The questionnaire was distributed to 100 participants.", "Ninety-two per cent of the participants completed the questionnaire successfully.", "The researchers selected participants using purposive sampling."], ans: 1 },
+  { id: 51, part: "Part III", badge: "Visuals • Purpose", q: "Why are tables and figures important in the Results section?", options: ["They make the paper longer.", "They help present data clearly and accurately.", "They allow researchers to express personal opinions."], ans: 1 },
+  { id: 52, part: "Part III", badge: "Visuals • Verification", q: "Which element helps readers verify and understand the research findings?", options: ["Tables and figures containing relevant data", "Personal stories from the researcher", "Opinions from other researchers"], ans: 0 },
+  { id: 53, part: "Part III", badge: "Visuals • Referencing", q: "Which statement is most appropriate for ending a Results paragraph?", options: ["These findings are presented in Table 4.", "I strongly recommend using this method in all schools.", "This study is the most successful research ever conducted."], ans: 0 },
+  { id: 54, part: "Part III", badge: "Visuals • Emphasis", q: "When presenting a table or figure, what should the researcher primarily emphasise?", options: ["The information that is relevant to the research questions", "Every piece of data collected during the study", "The researcher's personal interpretation of the data"], ans: 0 },
+  { id: 55, part: "Part III", badge: "Statistics • Reporting", q: "Which part of a statistical test should be emphasised in the Results section?", options: ["The statistical value and its relevant result", "The researcher’s feelings about the result", "The history of the research topic"], ans: 0 },
+  { id: 56, part: "Part III", badge: "Statistics • Accuracy", q: "Which practice is most appropriate when reporting statistical results?", options: ["Report the relevant statistical values accurately.", "Change statistics that do not support the hypothesis.", "Replace statistical values with personal opinions."], ans: 0 },
+  { id: 57, part: "Part III", badge: "Statistics • Percentages", q: "Which sentence is an appropriate example of objective statistical reporting?", options: ["Almost all the students did amazingly well.", "Eighty-five per cent of the participants achieved higher scores after the training.", "I was very pleased with the students’ performance."], ans: 1 },
+  { id: 58, part: "Part III", badge: "Statistics • Interpretation", q: "Where should the researcher normally explain the meaning or implications of a statistical finding?", options: ["Results only", "Discussion", "References"], ans: 1 },
+  { id: 59, part: "Part III", badge: "Language • Reporting Verbs", q: "Which is the most suitable reporting verb for presenting a finding in the Results section?", options: ["Argues", "Shows", "Recommends"], ans: 1 },
+  { id: 60, part: "Part III", badge: "Language • Verb Choice", q: "Which sentence uses a suitable reporting verb for the Results section?", options: ["The results show a significant increase in attendance.", "The results argue that attendance is wonderful.", "The results recommend that schools change their policies."], ans: 0 },
+  { id: 61, part: "Part III", badge: "Language • Avoiding Bias", q: "Which sentence should be avoided in the Results section because it contains subjective language?", options: ["The data indicate a significant difference between the groups.", "The results show an increase in test scores.", "The results are extremely exciting and impressive."], ans: 2 },
+  { id: 62, part: "Part III", badge: "Integrity • Claims", q: "What should a researcher avoid when writing the Results section?", options: ["Reporting collected data", "Using tables and figures", "Making unsupported claims"], ans: 2 },
+  { id: 63, part: "Part III", badge: "Integrity • Unexpected Data", q: "What should a researcher do if some results are unexpected?", options: ["Report them honestly without changing or removing the data.", "Remove them from the paper.", "Change them so that they support the hypothesis."], ans: 0 },
+  { id: 64, part: "Part III", badge: "Integrity • Transparency", q: "Which practice makes a Results section more reliable?", options: ["Reporting only findings that support the hypothesis", "Reporting all findings honestly, including unexpected results", "Ignoring data that appear unimportant"], ans: 1 },
+  { id: 65, part: "Part III", badge: "Flow • Results to Discussion", q: "After presenting the results, where should the researcher explain the meaning, possible causes and significance of the findings?", options: ["Introduction", "Discussion", "References"], ans: 1 },
+
+  // PART IV
+  { id: 66, part: "Part IV", badge: "The Sunscreen • Purpose", q: "What is the main purpose of the Discussion section?", options: ["To present raw data and statistical tables", "To interpret and explain the meaning and significance of the findings", "To describe the data-collection procedures again"], ans: 1 },
+  { id: 67, part: "Part IV", badge: "Discussion • Meaning", q: "Which question should the Discussion section primarily answer after the Results have been presented?", options: ["“Why are these findings important?”", "“How many pages are in the bibliography?”", "“Who printed the questionnaire?”"], ans: 0 },
+  { id: 68, part: "Part IV", badge: "Discussion • Synthesis", q: "What should a researcher do when interpreting findings in the Discussion section?", options: ["Explain what the findings mean in relation to the research questions and objectives", "Simply repeat every result word for word", "Introduce completely unrelated information"], ans: 0 },
+  { id: 69, part: "Part IV", badge: "Discussion • Objectives", q: "How should the Discussion relate to the research objectives?", options: ["It should explain whether and how the findings addressed the research objectives", "It should introduce new research objectives", "It should remove the original objectives"], ans: 0 },
+  { id: 70, part: "Part IV", badge: "Discussion • Significance", q: "Why should researchers explain the significance of their findings?", options: ["To show why the findings matter and how they contribute to the research topic", "To repeat the data-collection process", "To list all tables and figures again"], ans: 0 },
+  { id: 71, part: "Part IV", badge: "Evidence • Grounding", q: "Which approach makes a Discussion section more convincing?", options: ["Supporting interpretations with evidence from the study and previous research", "Giving only personal opinions", "Using emotional language to persuade readers"], ans: 0 },
+  { id: 72, part: "Part IV", badge: "Literature • Context", q: "Why should researchers compare their findings with previous studies?", options: ["To explain how their findings relate to existing knowledge", "To prove that previous researchers were wrong", "To increase the number of references"], ans: 0 },
+  { id: 73, part: "Part IV", badge: "Literature • Consistent", q: "Which sentence is most appropriate when the current findings agree with previous research?", options: ["“Our results are consistent with the findings of Smith (2020).”", "“Our results copied the findings of Smith (2020).”", "“Our results ignored the findings of Smith (2020).”"], ans: 0 },
+  { id: 74, part: "Part IV", badge: "Literature • Divergent", q: "If the results are different from previous studies, what should the researcher do?", options: ["Ignore the difference", "Explain possible reasons for the difference using evidence", "Delete the results"], ans: 1 },
+  { id: 75, part: "Part IV", badge: "Literature • Phrasing", q: "Which statement best represents an appropriate Discussion?", options: ["“The findings are consistent with previous research, although differences in sample characteristics may explain the variation in effect size.”", "“Previous researchers were completely wrong.”", "“Our study does not need to be compared with previous research.”"], ans: 0 },
+  { id: 76, part: "Part IV", badge: "Findings • Unexpected", q: "Why should researchers explain unexpected findings in the Discussion section?", options: ["To remove them from the study", "To help readers understand possible reasons for the unexpected results", "To repeat the research objectives"], ans: 1 },
+  { id: 77, part: "Part IV", badge: "Findings • Analysis", q: "What is the best way to discuss an unexpected finding?", options: ["Ignore it because it is unusual", "Explain possible reasons and discuss its implications", "Move it to the Introduction"], ans: 1 },
+  { id: 78, part: "Part IV", badge: "Findings • Balance", q: "Why should a researcher discuss both positive and negative findings?", options: ["To provide a fair and balanced interpretation of the study", "To make the Discussion section longer", "To avoid writing the Conclusion"], ans: 0 },
+  { id: 79, part: "Part IV", badge: "Findings • Unsupported", q: "If a finding does not strongly support the research hypothesis, what should the researcher do?", options: ["Remove the finding", "Discuss it honestly and consider possible explanations", "Change the data to support the hypothesis"], ans: 1 },
+  { id: 80, part: "Part IV", badge: "Evaluation • Critical Thinking", q: "Which statement best demonstrates critical thinking in a Discussion section?", options: ["“The results are correct because I believe they are.”", "“The findings may have been influenced by the small sample size.”", "“No explanation is necessary.”"], ans: 1 },
+  { id: 81, part: "Part IV", badge: "Evaluation • Limitations", q: "What is one purpose of identifying limitations in the Discussion section?", options: ["To show honesty and help readers interpret the findings appropriately", "To make the research look weak", "To avoid discussing the findings"], ans: 0 },
+  { id: 82, part: "Part IV", badge: "Evaluation • Scope", q: "Why should researchers explain how limitations may have affected the findings?", options: ["To help readers judge the reliability and scope of the findings", "To replace the Results section", "To make the study appear unsuccessful"], ans: 0 },
+  { id: 83, part: "Part IV", badge: "Evaluation • Balance", q: "Why is a balanced Discussion important?", options: ["It presents both the strengths and limitations of the study fairly", "It highlights only positive findings", "It avoids discussing weaknesses"], ans: 0 },
+  { id: 84, part: "Part IV", badge: "Evaluation • Generalisation", q: "Why should researchers avoid making broad generalisations in the Discussion?", options: ["Claims should remain within the scope of the evidence provided by the study", "Readers dislike general statements", "References are more important than findings"], ans: 0 },
+  { id: 85, part: "Part IV", badge: "Evaluation • Credibility", q: "Why should researchers avoid exaggerating the importance of their findings?", options: ["Exaggeration may reduce the credibility of the study", "It increases the word count", "It replaces the Conclusion section"], ans: 0 },
+  { id: 86, part: "Part IV", badge: "Language • Hedging Purpose", q: "What is the main purpose of hedging in the Discussion section?", options: ["To make claims sound completely certain", "To use cautious language and avoid over-generalising the results", "To make the Discussion longer"], ans: 1 },
+  { id: 87, part: "Part IV", badge: "Language • Hedging Practice", q: "Which sentence uses appropriate hedging language?", options: ["These results definitely prove that our method is the only correct one.", "The data suggest that this variation might be caused by temperature changes.", "It is obviously a fact that previous researchers were wrong."], ans: 1 },
+  { id: 88, part: "Part IV", badge: "Language • Cautious Claims", q: "What should a researcher do when there is not enough evidence to make a strong claim?", options: ["Use cautious language when interpreting the findings", "Make a definite conclusion anyway", "Ignore the lack of evidence"], ans: 0 },
+  { id: 89, part: "Part IV", badge: "Synthesis • Implications", q: "What should generally follow the interpretation of findings in a well-developed Discussion section?", options: ["Practical implications or recommendations based on the findings", "A detailed reproduction of the questionnaire", "A complete list of tables"], ans: 0 },
+  { id: 90, part: "Part IV", badge: "Language • Academic Style", q: "Which type of language is most appropriate for a Discussion section?", options: ["Emotional and informal language", "Objective and academic language", "Humorous and casual language"], ans: 1 },
+
+  // PART V
+  { id: 91, part: "Part V", badge: "The Lip Balm • Purpose", q: "Which statement best describes the main purpose of the Conclusion section in a research paper?", options: ["To present new findings that were not discussed previously", "To summarise the main findings and suggest possible future research", "To repeat the literature review in detail"], ans: 1 },
+  { id: 92, part: "Part V", badge: "Conclusion • Main Findings", q: "What should the Conclusion mainly remind readers of?", options: ["The most important findings and overall message of the study", "Every piece of raw data collected during the research", "All the detailed procedures used in the Methodology"], ans: 0 },
+  { id: 93, part: "Part V", badge: "Conclusion • Core Message", q: "What should the final part of a research paper leave clearly in the reader’s mind?", options: ["The study’s main message or key contribution", "Every statistical calculation used in the study", "All the problems encountered during data collection"], ans: 0 },
+  { id: 94, part: "Part V", badge: "Discussion to Conclusion", q: "What should happen when a researcher moves from the Discussion to the Conclusion?", options: ["The writing should move from detailed interpretation to a concise final summary", "The researcher should introduce a completely new research topic", "The researcher should begin presenting raw data again"], ans: 0 },
+  { id: 95, part: "Part V", badge: "Conclusion • Tone", q: "Which tone is most appropriate for the Conclusion section?", options: ["Concise, clear and final", "Informal and conversational", "Highly argumentative and emotional"], ans: 0 },
+  { id: 96, part: "Part V", badge: "Conclusion • Content", q: "Which practice should a researcher generally avoid in the Conclusion?", options: ["Summarising the main findings", "Restating the core message", "Introducing completely new findings or raw data"], ans: 2 },
+  { id: 97, part: "Part V", badge: "Conclusion • Future Scope", q: "What may appropriately be included at the end of a Conclusion?", options: ["Suggestions for possible future research", "A new research methodology", "A completely new set of research questions unrelated to the study"], ans: 0 },
+  { id: 98, part: "Part V", badge: "Conclusion • Recommendations", q: "Which recommendation is most appropriate in a research Conclusion?", options: ["A recommendation that is logically supported by the study’s findings", "A recommendation based entirely on the researcher’s personal preference", "A recommendation unrelated to the research objectives"], ans: 0 },
+  { id: 99, part: "Part V", badge: "Conclusion • Conciseness", q: "Why should the Conclusion normally be concise?", options: ["Its purpose is to provide a clear final summary rather than repeat the entire paper", "It should contain no information at all", "Short conclusions are always better regardless of the research"], ans: 0 },
+  { id: 100, part: "Part V", badge: "Analogy • The Lip Balm", q: "Why is the Conclusion compared to “Lip Balm” in the IMRD skincare analogy?", options: ["It provides the final finishing touch and seals the paper’s core message", "It protects the researcher from criticism by adding more evidence", "It presents all the statistical results for the first time"], ans: 0 }
+];
+
+let answeredCount = 0;
+let correctCount = 0;
+
+function renderQuiz(filter = 'all') {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  const filtered = filter === 'all' 
+    ? quizData 
+    : quizData.filter(item => item.part === filter);
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = `q-${item.id}`;
+
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.innerText = `${item.id}. ${item.badge}`;
+
+    const title = document.createElement('div');
+    title.className = 'question-title';
+    title.innerText = item.q;
+
+    const optionsDiv = document.createElement('div');
+    optionsDiv.className = 'options';
+
+    const letters = ['A', 'B', 'C'];
+    item.options.forEach((optText, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span><strong>${letters[index]}.</strong> ${optText}</span>`;
+      btn.onclick = () => handleAnswer(item.id, index, btn, optionsDiv);
+      optionsDiv.appendChild(btn);
+    });
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.id = `feedback-${item.id}`;
+
+    card.appendChild(badge);
+    card.appendChild(title);
+    card.appendChild(optionsDiv);
+    card.appendChild(feedback);
+
+    container.appendChild(card);
+  });
+}
+
+function handleAnswer(questionId, selectedIndex, button, optionsContainer) {
+  const qData = quizData.find(q => q.id === questionId);
+  const buttons = optionsContainer.querySelectorAll('.option-btn');
+  const feedback = document.getElementById(`feedback-${questionId}`);
+
+  // Disable all buttons in this card
+  buttons.forEach(btn => btn.disabled = true);
+
+  const isCorrect = selectedIndex === qData.ans;
+  
+  if (isCorrect) {
+    button.classList.add('correct');
+    feedback.className = 'feedback visible correct-fb';
+    feedback.innerHTML = '<strong>Correct!</strong> Well done.';
+    correctCount++;
+  } else {
+    button.classList.add('wrong');
+    buttons[qData.ans].classList.add('correct');
+    feedback.className = 'feedback visible wrong-fb';
+    const correctLetter = ['A', 'B', 'C'][qData.ans];
+    feedback.innerHTML = `<strong>Incorrect.</strong> The correct answer is <strong>${correctLetter}</strong>: ${qData.options[qData.ans]}`;
+  }
+
+  answeredCount++;
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score-display').innerText = `Score: ${correctCount} / ${answeredCount}`;
+}
+
+function filterQuestions(category) {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  renderQuiz(category);
+}
+
+// Initial render
+renderQuiz('all');
+</script>
+</body>
+</html>
